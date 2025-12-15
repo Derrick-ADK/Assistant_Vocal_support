@@ -1,0 +1,49 @@
+version: "3.1"
+
+# Intentions de l'utilisateur
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - check_order_status
+  - report_issue
+
+# Entités à extraire
+entities:
+  - order_id
+
+# Slots pour stocker les informations
+slots:
+  order_id:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: order_id
+
+# Réponses de l'assistant
+responses:
+  utter_greet:
+  - text: "Bonjour ! Je suis votre assistant de support pour les livraisons. Comment puis-je vous aider aujourd'hui ?"
+  
+  utter_goodbye:
+  - text: "Au revoir ! N'hésitez pas si vous avez d'autres questions."
+  
+  utter_iamabot:
+  - text: "Je suis un assistant vocal intelligent, conçu pour vous aider avec vos commandes de livraison."
+
+  utter_ask_order_id:
+  - text: "Pour vérifier le statut, quel est votre numéro de commande ?"
+
+  utter_confirm_status_check:
+  - text: "Je vois que vous souhaitez vérifier le statut de votre commande. Quel est le numéro de commande ?"
+
+  utter_ask_issue_type:
+  - text: "Quel type de problème rencontrez-vous ? (Ex: Colis perdu, retard de livraison, article manquant)"
+
+# Actions personnalisées (définies dans actions.py)
+actions:
+  - action_check_order_status
+  - action_report_issue

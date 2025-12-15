@@ -1,0 +1,58 @@
+version: "3.1"
+nlu:
+- intent: greet
+  examples: |
+    - bonjour
+    - salut
+    - hey
+    - coucou
+    - bonsoir
+    - hello
+    - je voudrais parler à quelqu'un
+    - j'ai besoin d'aide
+    
+- intent: goodbye
+  examples: |
+    - au revoir
+    - bye
+    - à plus tard
+    - merci et au revoir
+    - bonne journée
+    
+- intent: affirm
+  examples: |
+    - oui
+    - c'est ça
+    - exact
+    - bien sûr
+    - d'accord
+    
+- intent: deny
+  examples: |
+    - non
+    - pas du tout
+    - je ne crois pas
+    - ce n'est pas ça
+    
+- intent: bot_challenge
+  examples: |
+    - qui es-tu ?
+    - es-tu un robot ?
+    - tu es un bot ?
+    
+- intent: check_order_status
+  examples: |
+    - où est ma commande [123456](order_id) ?
+    - je veux savoir où en est ma livraison [789012](order_id)
+    - quel est le statut de la commande [345678](order_id) ?
+    - ma commande [112233](order_id) est-elle en route ?
+    - je cherche ma commande
+    - statut de ma commande
+    
+- intent: report_issue
+  examples: |
+    - j'ai un problème avec ma livraison
+    - ma commande est en retard
+    - je n'ai pas reçu mon colis
+    - je veux signaler un problème
+    - il y a une erreur dans ma commande
